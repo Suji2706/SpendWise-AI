@@ -1,0 +1,1 @@
+{"name":"spendwise-ai","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"vite --host 0.0.0.0","build":"vite build","preview":"vite preview"},"dependencies":{"@vitejs/plugin-react":"latest","lucide-react":"latest","postcss":"^8.5.34","react":"latest","react-dom":"latest","react-router-dom":"latest","recharts":"latest","vite":"latest"}}

@@ -1,0 +1,4 @@
+// Use Vite's same-origin development proxy by default; this avoids localhost vs
+// 127.0.0.1 CORS mismatches when the UI is opened with either hostname.
+const BASE=import.meta.env.VITE_API_URL||'/api';
+export async function api(path,options={}){const token=localStorage.getItem('sw_token'); const headers={...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(token?{Authorization:`Bearer ${token}`}:{})}; let res;try{res=await fetch(BASE+path,{...options,headers:{...headers,...options.headers}})}catch(e){throw new Error(`Cannot reach the SpendWise API at ${BASE}. Make sure the backend is running on port 5000.`)}const data=await res.json().catch(()=>({})); if(!res.ok){const error=new Error(data.error||data.msg||`Request failed (${res.status})`);error.status=res.status;throw error} return data;}
